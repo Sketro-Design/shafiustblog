@@ -1,0 +1,47 @@
+# Uploaded files
+uploads/pdfs/*.pdf
+
+# Keep directory structure
+!uploads/pdfs/.gitkeep
+
+# Config file (contains sensitive data)
+# Uncomment if you want to keep config.php local
+# config.php
+
+# IDE files
+.vscode/
+.idea/
+*.sublime-project
+*.sublime-workspace
+
+# OS files
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+*~
+
+# Logs
+*.log
+error_log
+debug.log
+
+# Temporary files
+*.tmp
+*.temp
+*.cache
+
+# Backup files
+*.bak
+*.backup
+*.sql.gz
+
+# PHPStorm
+.idea/
+
+# VS Code
+.vscode/
+
+# Composer (if used in future)
+vendor/
+composer.lock
