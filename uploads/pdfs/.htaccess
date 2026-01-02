@@ -1,0 +1,4 @@
+# Prevent direct access - PDFs should be downloaded through download.php
+# This provides download tracking and security
+
+Deny from all

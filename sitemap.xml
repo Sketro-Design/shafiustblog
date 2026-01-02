@@ -1,0 +1,57 @@
+<?php
+header('Content-Type: application/xml; charset=utf-8');
+
+require_once __DIR__ . '/config/database.php';
+
+$baseUrl = 'http://' . $_SERVER['HTTP_HOST'];
+
+echo '<?xml version="1.0" encoding="UTF-8"?>' . "\n";
+echo '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' . "\n";
+
+// Homepage
+echo "<url>\n";
+echo "  <loc>{$baseUrl}/</loc>\n";
+echo "  <changefreq>daily</changefreq>\n";
+echo "  <priority>1.0</priority>\n";
+echo "</url>\n";
+
+// Static pages
+$staticPages = [
+    '/pages/blog.php' => ['daily', '0.9'],
+    '/pages/pdf-library.php' => ['weekly', '0.8'],
+    '/pages/categories.php' => ['weekly', '0.8'],
+    '/pages/about.php' => ['monthly', '0.6'],
+    '/pages/contact.php' => ['monthly', '0.5'],
+];
+
+foreach ($staticPages as $page => $data) {
+    echo "<url>\n";
+    echo "  <loc>{$baseUrl}{$page}</loc>\n";
+    echo "  <changefreq>{$data[0]}</changefreq>\n";
+    echo "  <priority>{$data[1]}</priority>\n";
+    echo "</url>\n";
+}
+
+// Posts
+$posts = dbFetchAll("SELECT slug, updated_at FROM posts WHERE is_published = 1 ORDER BY updated_at DESC");
+foreach ($posts as $post) {
+    $lastmod = date('Y-m-d', strtotime($post['updated_at']));
+    echo "<url>\n";
+    echo "  <loc>{$baseUrl}/pages/single-post.php?slug={$post['slug']}</loc>\n";
+    echo "  <lastmod>{$lastmod}</lastmod>\n";
+    echo "  <changefreq>weekly</changefreq>\n";
+    echo "  <priority>0.8</priority>\n";
+    echo "</url>\n";
+}
+
+// Categories
+$categories = dbFetchAll("SELECT slug FROM categories");
+foreach ($categories as $cat) {
+    echo "<url>\n";
+    echo "  <loc>{$baseUrl}/pages/blog.php?category={$cat['slug']}</loc>\n";
+    echo "  <changefreq>weekly</changefreq>\n";
+    echo "  <priority>0.7</priority>\n";
+    echo "</url>\n";
+}
+
+echo '</urlset>';

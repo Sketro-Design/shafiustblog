@@ -1,0 +1,38 @@
+# بساتيـن الجنّة - Git Ignore File
+
+# Uploaded files
+uploads/pdfs/*
+uploads/images/*
+!uploads/pdfs/.htaccess
+!uploads/images/.htaccess
+!uploads/.htaccess
+
+# Database configuration (sensitive)
+# Uncomment if you want to exclude database config from version control
+# config/database.php
+
+# System files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# IDE files
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# Logs
+*.log
+error_log
+
+# Temporary files
+tmp/
+temp/
+cache/
+
+# Backup files
+*.bak
+*.backup
+*.sql.gz
