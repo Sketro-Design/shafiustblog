@@ -1,0 +1,16 @@
+# Prevent PHP execution in uploads directory
+php_flag engine off
+RemoveHandler .php .phtml .php3 .php4 .php5
+RemoveType .php .phtml .php3 .php4 .php5
+
+# Allow PDF downloads
+<FilesMatch "\.pdf$">
+    Order allow,deny
+    Allow from all
+</FilesMatch>
+
+# Deny everything else
+<FilesMatch "\.(?!pdf$)[^.]+$">
+    Order allow,deny
+    Deny from all
+</FilesMatch>
